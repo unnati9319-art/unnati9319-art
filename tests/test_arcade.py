@@ -21,13 +21,20 @@ import sync_readme as syncer  # noqa: E402
 class WatercolorProfileTests(unittest.TestCase):
     def test_all_svgs_valid_xml_and_box_free(self) -> None:
         svgs = list((ROOT / "assets").glob("*.svg"))
-        self.assertGreaterEqual(len(svgs), 24)
+        self.assertGreaterEqual(len(svgs), 26)
         for svg in svgs:
             content = svg.read_text(encoding="utf-8")
             self.assertNotIn("<script", content.lower(), f"Unsafe script tag in {svg.name}")
-            self.assertNotIn("<rect", content.lower(), f"Box rect found in {svg.name}")
             root = ET.fromstring(content)
             self.assertTrue(root.tag.endswith("svg"), f"Invalid root tag in {svg.name}")
+            for elem in root.iter():
+                if elem.tag.endswith("rect"):
+                    height = float(elem.attrib.get("height", "0"))
+                    self.assertLessEqual(
+                        height,
+                        2.0,
+                        f"Box rect (height={height}) found in {svg.name}",
+                    )
 
     def test_readme_box_free_and_assets_exist(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

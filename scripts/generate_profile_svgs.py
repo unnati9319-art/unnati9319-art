@@ -737,9 +737,11 @@ def render_constellation_stream(telemetry: dict[str, Any], mode: str) -> str:
 def main() -> None:
     """Generate all light + dark box-free SVG artworks into `assets/`."""
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove legacy boxed SVGs if present
+    # Remove generated SVGs before re-emitting, preserving custom standalone headers
+    protected = {"header.svg", "header-light.svg"}
     for old_svg in ASSETS_DIR.glob("*.svg"):
-        old_svg.unlink()
+        if old_svg.name not in protected:
+            old_svg.unlink()
 
     state = load_arcade_state()
     telemetry = fetch_github_telemetry()
