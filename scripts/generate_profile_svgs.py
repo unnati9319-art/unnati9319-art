@@ -460,37 +460,33 @@ def render_hero(state: dict[str, Any], mode: str) -> str:
 """
 
 
-def render_floating_action(
+def render_monochrome_link(
+    num: str,
     title: str,
     subtitle: str,
-    icon_svg: str,
-    accent_key: str,
-    wash_key: str,
     mode: str,
 ) -> str:
-    """Render a borderless floating watercolor-halo action trigger (NO box/rect)."""
-    t = THEMES[mode]
-    accent = t[accent_key]
-    wash = t[wash_key]
-    uid = f"{accent_key}_{wash_key}_{mode}_{abs(hash(title)) % 9999}"
+    """Render a borderless monochrome editorial typographic link SVG (420x96)."""
+    if mode == "light":
+        num_col = "#64748B"
+        title_col = "#181715"
+        sub_col = "#64748B"
+        line_col = "#D0D7DE"
+    else:
+        num_col = "#64748B"
+        title_col = "#F8FAFC"
+        sub_col = "#8B949E"
+        line_col = "#30363D"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 72" width="218" role="img" aria-label="{esc(title)}">
-  <defs>
-    <radialGradient id="halo_{uid}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{wash}" stop-opacity="0.38"/>
-      <stop offset="70%" stop-color="{wash}" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="{wash}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <ellipse cx="36" cy="36" rx="30" ry="27" fill="url(#halo_{uid})"/>
-  {icon_svg}
-
-  <text x="68" y="33" fill="{t['ink']}" font-family="{FONT_SERIF}" font-style="italic" font-size="18.5" font-weight="700">{esc(title)} ↗</text>
-  <text x="68" y="52" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="11.5" font-weight="500">{esc(subtitle)}</text>
-
-  <!-- Delicate brush underline -->
-  <path d="M 68 59 Q 158 63 248 57" fill="none" stroke="{accent}" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+    sans_font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="100%" fill="none" role="img" aria-label="{esc(num)} · {esc(title)} — {esc(subtitle)}">
+  <text x="0" y="34" font-family="{FONT_SERIF}" font-size="26">
+    <tspan fill="{num_col}" font-style="italic" font-weight="400">{esc(num)} ·</tspan>
+    <tspan dx="10" fill="{title_col}" font-weight="700">{esc(title)}</tspan>
+    <tspan dx="8" fill="{title_col}" font-family="{sans_font}" font-weight="300" font-size="22">↗</tspan>
+  </text>
+  <text x="0" y="62" fill="{sub_col}" font-family="{sans_font}" font-size="14">{esc(subtitle)}</text>
+  <line x1="0" y1="86" x2="400" y2="86" stroke="{line_col}" stroke-width="1"/>
 </svg>
 """
 
@@ -748,39 +744,31 @@ def main() -> None:
     sparks = int(state.get("sparks", 7))
 
     for mode in ("light", "dark"):
-        t = THEMES[mode]
+        suffix = "-light" if mode == "light" else ""
         files = {
             f"hero-{mode}.svg": render_hero(state, mode),
-            f"btn-play-{mode}.svg": render_floating_action(
+            f"btn-playground{suffix}.svg": render_monochrome_link(
+                "01",
                 "Play Playground",
                 "Interactive mini-game & Idea Lab",
-                icon_compass_spark(24, 24, 1.0, t["violet"]),
-                "violet",
-                "wash_violet",
                 mode,
             ),
-            f"btn-pitch-{mode}.svg": render_floating_action(
+            f"btn-idea{suffix}.svg": render_monochrome_link(
+                "02",
                 "Pitch an Idea",
                 "Add to my Live Idea Wall",
-                icon_bulb_clean(24, 23, 1.0, t["amber"]),
-                "amber",
-                "wash_peach",
                 mode,
             ),
-            f"btn-spark-{mode}.svg": render_floating_action(
-                "Send a Spark",
-                f"Say hello ({sparks} sparks sent)",
-                icon_wave_spark(24, 24, 1.0, t["coral"]),
-                "coral",
-                "wash_coral",
-                mode,
-            ),
-            f"btn-sayable-{mode}.svg": render_floating_action(
+            f"btn-sayable{suffix}.svg": render_monochrome_link(
+                "03",
                 "Try Sayable",
                 "My live AI speaking coach",
-                icon_mic_clean(24, 24, 1.0, t["teal"]),
-                "teal",
-                "wash_teal",
+                mode,
+            ),
+            f"btn-spark{suffix}.svg": render_monochrome_link(
+                "04",
+                "Send a Spark",
+                f"Say hello ({sparks} sparks sent)",
                 mode,
             ),
             f"pulse-{mode}.svg": render_fluid_pulse(telemetry, state, mode),

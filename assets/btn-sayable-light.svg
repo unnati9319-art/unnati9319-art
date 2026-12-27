@@ -1,18 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 72" width="218" role="img" aria-label="Try Sayable">
-  <defs>
-    <radialGradient id="halo_teal_wash_teal_light_7006" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.38"/>
-      <stop offset="70%" stop-color="#2DD4BF" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <ellipse cx="36" cy="36" rx="30" ry="27" fill="url(#halo_teal_wash_teal_light_7006)"/>
-  <g transform="translate(24, 24) scale(1.0)"><path d="M9 5.5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z" fill="none" stroke="#0D9488" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/></g>
-
-  <text x="68" y="33" fill="#18121E" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="18.5" font-weight="700">Try Sayable ↗</text>
-  <text x="68" y="52" fill="#7A6B8F" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', 'Noto Sans', Arial, sans-serif" font-size="11.5" font-weight="500">My live AI speaking coach</text>
-
-  <!-- Delicate brush underline -->
-  <path d="M 68 59 Q 158 63 248 57" fill="none" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="100%" fill="none" role="img" aria-label="03 · Try Sayable — My live AI speaking coach">
+  <text x="0" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="26">
+    <tspan fill="#64748B" font-style="italic" font-weight="400">03 ·</tspan>
+    <tspan dx="10" fill="#181715" font-weight="700">Try Sayable</tspan>
+    <tspan dx="8" fill="#181715" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="300" font-size="22">↗</tspan>
+  </text>
+  <text x="0" y="62" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">My live AI speaking coach</text>
+  <line x1="0" y1="86" x2="400" y2="86" stroke="#D0D7DE" stroke-width="1"/>
 </svg>

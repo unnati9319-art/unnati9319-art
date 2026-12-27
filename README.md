@@ -8,11 +8,12 @@
 
   <br/>
 
-  <!-- Borderless floating watercolor action triggers -->
-  <a href="https://unnati9319-art.github.io/unnati9319-art/" title="Play Spark Catcher & spin the Everyday Idea Machine"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-play-dark.svg" /><img src="./assets/btn-play-light.svg" alt="Play Playground" width="212" /></picture></a>&nbsp;
-  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=idea-spark.yml&labels=idea-spark&title=%F0%9F%92%A1+Idea%3A+" title="Drop an everyday problem onto my Live Idea Wall"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-pitch-dark.svg" /><img src="./assets/btn-pitch-light.svg" alt="Pitch an Idea" width="212" /></picture></a>&nbsp;
-  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&labels=spark-wave&title=%E2%9A%A1+Spark+from+a+Visitor!" title="Send a live spark & say hello"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-spark-dark.svg" /><img src="./assets/btn-spark-light.svg" alt="Send a Spark" width="212" /></picture></a>&nbsp;
-  <a href="https://unnati9319-art.github.io/SpeakCoach/" title="Test Sayable — my live AI speaking coach"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-sayable-dark.svg" /><img src="./assets/btn-sayable-light.svg" alt="Try Sayable" width="212" /></picture></a>
+  <!-- Borderless monochrome 2x2 editorial link grid -->
+  <a href="https://unnati9319-art.github.io/unnati9319-art/" title="Play Spark Catcher &amp; spin the Everyday Idea Machine"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-playground.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-playground-light.svg" /><img src="./assets/btn-playground-light.svg" alt="01 · Play Playground — Interactive mini-game &amp; Idea Lab" width="410" /></picture></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=idea-spark.yml&labels=idea-spark&title=%F0%9F%92%A1+Idea%3A+" title="Drop an everyday problem onto my Live Idea Wall"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-idea.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-idea-light.svg" /><img src="./assets/btn-idea-light.svg" alt="02 · Pitch an Idea — Add to my Live Idea Wall" width="410" /></picture></a>
+  <br/>
+  <a href="https://unnati9319-art.github.io/SpeakCoach/" title="Test Sayable — my live AI speaking coach"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-sayable.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-sayable-light.svg" /><img src="./assets/btn-sayable-light.svg" alt="03 · Try Sayable — My live AI speaking coach" width="410" /></picture></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&labels=spark-wave&title=%E2%9A%A1+Spark+from+a+Visitor!" title="Send a live spark &amp; say hello"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-spark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-spark-light.svg" /><img src="./assets/btn-spark-light.svg" alt="04 · Send a Spark — Say hello" width="410" /></picture></a>
 
   <br/><br/>
 
