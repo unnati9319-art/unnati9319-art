@@ -58,13 +58,11 @@ def build_stats_line(state: dict[str, Any]) -> str:
     """Build the subtle open typographic counter line."""
     sparks = int(state.get("sparks", 7))
     last_by = clean_md_cell(state.get("last_spark_by", "unnati9319-art"), 28)
-    total_votes = sum(int(v.get("count", 0)) for v in state.get("votes", {}).values())
     ideas_count = len(state.get("ideas", []))
     return (
         f"<sub>"
         f"✦ <strong>{sparks}</strong> sparks (latest from <code>@{last_by}</code>) · "
         f"<strong>{ideas_count}</strong> wall ideas · "
-        f"<strong>{total_votes}</strong> quest votes · "
         f'<a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&amp;labels=spark-wave&amp;title=%E2%9A%A1+Spark+from+a+Visitor!">Send a spark ↗</a>'
         f"</sub>"
     )

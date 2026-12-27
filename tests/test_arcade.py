@@ -21,7 +21,7 @@ import sync_readme as syncer  # noqa: E402
 class WatercolorProfileTests(unittest.TestCase):
     def test_all_svgs_valid_xml_and_box_free(self) -> None:
         svgs = list((ROOT / "assets").glob("*.svg"))
-        self.assertGreaterEqual(len(svgs), 18)
+        self.assertGreaterEqual(len(svgs), 8)
         for svg in svgs:
             content = svg.read_text(encoding="utf-8")
             self.assertNotIn("<script", content.lower(), f"Unsafe script tag in {svg.name}")
@@ -40,7 +40,7 @@ class WatercolorProfileTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("<table", readme.lower(), "Boxed HTML table should not appear in README")
         refs = re.findall(r'(?:src|srcset)="(\./assets/[^"]+)"', readme)
-        self.assertGreaterEqual(len(refs), 12)
+        self.assertGreaterEqual(len(refs), 6)
         for ref in refs:
             target = (ROOT / ref.lstrip("./")).resolve()
             self.assertTrue(target.exists(), f"Missing referenced SVG: {ref}")

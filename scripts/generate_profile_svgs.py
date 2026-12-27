@@ -714,12 +714,7 @@ def main() -> None:
         files = {
             f"hero-{mode}.svg": render_hero(state, mode),
             f"pulse-{mode}.svg": render_fluid_pulse(telemetry, state, mode),
-            f"quest-{mode}.svg": render_fluid_quest_board(state, mode),
             f"stream-{mode}.svg": render_constellation_stream(telemetry, mode),
-            f"vote-1-{mode}.svg": render_vote_link("01", "Tab Chaos Tamer", "teal", "wash_teal", mode),
-            f"vote-2-{mode}.svg": render_vote_link("02", "60s Brain-Dump", "coral", "wash_coral", mode),
-            f"vote-3-{mode}.svg": render_vote_link("03", "Leftover Chef", "amber", "wash_peach", mode),
-            f"vote-4-{mode}.svg": render_vote_link("04", "Boss Battle", "violet", "wash_violet", mode),
         }
         for filename, content in files.items():
             (ASSETS_DIR / filename).write_text(content, encoding="utf-8")

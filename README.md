@@ -9,7 +9,7 @@
   <br/>
 
   <!-- START_ARCADE_STATS -->
-<sub>✦ <strong>7</strong> sparks (latest from <code>@unnati9319-art</code>) · <strong>2</strong> wall ideas · <strong>18</strong> quest votes · <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&amp;labels=spark-wave&amp;title=%E2%9A%A1+Spark+from+a+Visitor!">Send a spark ↗</a></sub>
+<sub>✦ <strong>7</strong> sparks (latest from <code>@unnati9319-art</code>) · <strong>2</strong> wall ideas · <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&amp;labels=spark-wave&amp;title=%E2%9A%A1+Spark+from+a+Visitor!">Send a spark ↗</a></sub>
 <!-- END_ARCADE_STATS -->
 
 </div>
@@ -90,26 +90,6 @@
 > **🚦 Enigma Traffic AI** — *Autonomous City Traffic Command Portal*  
 > Hackathon command portal &amp; official pitch demo covering 7 live traffic violations, license plate OCR, and cryptographic evidence dockets.  
 > [**Watch Pitch Demo ↗**](https://youtu.be/w2mLQaTaKIQ) &nbsp;·&nbsp; [Repository](https://github.com/unnati9319-art/enigma-traffic-ai)
-
-<br/>
-
-## *Pick My Next Everyday Build*
-
-Click any trigger below to cast a real `+1` vote — GitHub Actions updates the watercolor wave automatically.
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/quest-dark.svg" />
-    <img src="./assets/quest-light.svg" alt="Co-op Quest Board — Vote for Next Build" width="100%" />
-  </picture>
-
-  <br/>
-
-  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=build-vote.yml&labels=build-vote&title=%F0%9F%97%B3%EF%B8%8F+Vote%3A+Tab+Chaos+Tamer&choice=tab-chaos-tamer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/vote-1-dark.svg" /><img src="./assets/vote-1-light.svg" alt="Vote Tab Chaos Tamer" width="205" /></picture></a>&nbsp;
-  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=build-vote.yml&labels=build-vote&title=%F0%9F%97%B3%EF%B8%8F+Vote%3A+60s+Brain-Dump&choice=voice-to-plan"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/vote-2-dark.svg" /><img src="./assets/vote-2-light.svg" alt="Vote 60s Brain-Dump" width="205" /></picture></a>&nbsp;
-  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=build-vote.yml&labels=build-vote&title=%F0%9F%97%B3%EF%B8%8F+Vote%3A+Leftover+Remix+Chef&choice=hostel-fridge-chef"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/vote-3-dark.svg" /><img src="./assets/vote-3-light.svg" alt="Vote Leftover Chef" width="205" /></picture></a>&nbsp;
-  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=build-vote.yml&labels=build-vote&title=%F0%9F%97%B3%EF%B8%8F+Vote%3A+Pomodoro+Boss+Battle&choice=focus-boss-battle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/vote-4-dark.svg" /><img src="./assets/vote-4-light.svg" alt="Vote Boss Battle" width="205" /></picture></a>
-</div>
 
 <br/>
 
