@@ -492,38 +492,10 @@ def render_monochrome_link(
 
 
 def render_fluid_pulse(telemetry: dict[str, Any], state: dict[str, Any], mode: str) -> str:
-    """Render box-free Open Telemetry & Fluid Stack Wave SVG."""
+    """Render box-free Language Flow & Currently Exploring ribbon SVG."""
     t = THEMES[mode]
     lang_palette = LANG_COLORS_LIGHT if mode == "light" else LANG_COLORS_DARK
-    sparks = int(state.get("sparks", 7))
-    ideas_count = len(state.get("ideas", []))
-    total_votes = sum(int(v.get("count", 0)) for v in state.get("votes", {}).values())
     exploring = list(state.get("currently_exploring", []))[:4]
-
-    metrics = [
-        (str(telemetry["public_repos"]), "public repos", t["violet"], t["wash_violet"]),
-        (str(telemetry["live_demos"]), "live web apps", t["teal"], t["wash_teal"]),
-        (str(sparks), "sparks sent", t["coral"], t["wash_coral"]),
-        (str(total_votes), "quest votes", t["amber"], t["wash_peach"]),
-        (str(ideas_count), "wall ideas", t["violet"], t["wash_violet"]),
-    ]
-    halo_defs = []
-    metric_svg = []
-    for idx, (num, label, col, wash) in enumerate(metrics):
-        mx = 95 + idx * 218
-        gid = f"mHalo_{mode}_{idx}"
-        halo_defs.append(
-            f'<radialGradient id="{gid}" cx="50%" cy="50%" r="50%">'
-            f'<stop offset="0%" stop-color="{wash}" stop-opacity="0.34"/>'
-            f'<stop offset="65%" stop-color="{wash}" stop-opacity="0.09"/>'
-            f'<stop offset="100%" stop-color="{wash}" stop-opacity="0"/>'
-            f"</radialGradient>"
-        )
-        metric_svg.append(
-            f'<circle cx="{mx}" cy="56" r="46" fill="url(#{gid})"/>'
-            f'<text x="{mx}" y="60" text-anchor="middle" fill="{col}" font-family="{FONT_SERIF}" font-style="italic" font-size="33" font-weight="700">{esc(num)}</text>'
-            f'<text x="{mx}" y="84" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT_MONO}" font-size="11" font-weight="600">{esc(label)}</text>'
-        )
 
     # Smooth curved stack ribbon (no hard rectangular bar)
     top_langs = telemetry["top_langs"]
@@ -539,39 +511,35 @@ def render_fluid_pulse(telemetry: dict[str, Any], state: dict[str, Any], mode: s
         col = lang_palette.get(item["name"], t["violet"])
         end_x = cur_x + seg_w - (6 if idx < len(top_langs) - 1 else 0)
         seg_paths.append(
-            f'<line x1="{cur_x:.1f}" y1="146" x2="{end_x:.1f}" y2="146" stroke="{col}" stroke-width="7" stroke-linecap="round">'
+            f'<line x1="{cur_x:.1f}" y1="40" x2="{end_x:.1f}" y2="40" stroke="{col}" stroke-width="7" stroke-linecap="round">'
             f'<animate attributeName="stroke-opacity" values="0.78;1;0.78" dur="{2.2 + idx * 0.45:.1f}s" repeatCount="indefinite"/>'
             f"</line>"
         )
         lx = 110 + idx * 235
         legend_items.append(
-            f'<circle cx="{lx}" cy="176" r="4.5" fill="{col}"/>'
-            f'<text x="{lx + 12}" y="180" fill="{t["body"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600">'
+            f'<circle cx="{lx}" cy="70" r="4.5" fill="{col}"/>'
+            f'<text x="{lx + 12}" y="74" fill="{t["body"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600">'
             f'{esc(item["name"])} <tspan fill="{t["muted"]}">{item["pct"]:.1f}%</tspan></text>'
         )
         cur_x += seg_w
 
     exploring_line = "   ·   ".join(str(x) for x in exploring)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 228" width="100%" role="img" aria-label="Live GitHub Pulse &amp; Language Flow">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 120" width="100%" role="img" aria-label="Language Flow &amp; Current Explorations">
   <defs>
     <radialGradient id="pWash_{mode}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t['wash_teal']}" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="{t['wash_teal']}" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="{t['wash_teal']}" stop-opacity="0"/>
     </radialGradient>
-    {''.join(halo_defs)}
   </defs>
 
-  <ellipse cx="550" cy="112" rx="460" ry="95" fill="url(#pWash_{mode})"/>
+  <ellipse cx="550" cy="60" rx="460" ry="52" fill="url(#pWash_{mode})"/>
 
-  {''.join(metric_svg)}
-
-  <line x1="70" y1="112" x2="1030" y2="112" stroke="{t['hairline']}" stroke-width="1" stroke-opacity="0.7"/>
-  <text x="70" y="132" fill="{t['muted']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">CORE CODE MIX (OWNED REPOS, NORMALIZED)</text>
+  <text x="70" y="24" fill="{t['muted']}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1">CORE CODE MIX (OWNED REPOS, NORMALIZED)</text>
 
   {''.join(seg_paths)}
   {''.join(legend_items)}
 
-  <text x="550" y="214" text-anchor="middle" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="13" font-style="italic">
+  <text x="550" y="106" text-anchor="middle" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="13" font-style="italic">
     Currently exploring: <tspan fill="{t['ink']}" font-weight="600">{esc(exploring_line)}</tspan>
   </text>
 </svg>
