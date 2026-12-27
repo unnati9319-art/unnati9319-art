@@ -109,8 +109,9 @@ Have an everyday annoyance that deserves a tiny playful tool? [**Pitch an idea i
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stream-dark.svg" />
-    <img src="./assets/stream-light.svg" alt="Constellation Activity Stream" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/constellation.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/constellation-light.svg" />
+    <img src="./assets/constellation-light.svg" alt="Constellation Stream — Activity chronicle across 36 weeks" width="100%" />
   </picture>
 
   <br/><br/>

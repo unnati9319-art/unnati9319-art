@@ -605,95 +605,172 @@ def render_vote_link(num: str, label: str, accent_key: str, wash_key: str, mode:
 """
 
 
-def render_constellation_stream(telemetry: dict[str, Any], mode: str) -> str:
-    """Render box-free Watercolor Constellation Contribution Stream with gliding comet."""
-    t = THEMES[mode]
+def render_constellation(telemetry: dict[str, Any], state: dict[str, Any], mode: str) -> str:
+    """Render muted quiet-luxury celestial constellation activity SVG (900x320)."""
     weeks = telemetry["weeks"][-36:]
-    total_contribs = telemetry["total_contributions"]
+    total_contribs = int(telemetry["total_contributions"])
+    total_votes = sum(int(v.get("count", 0)) for v in state.get("votes", {}).values())
+    ideas_count = len(state.get("ideas", []))
 
-    origin_x = 80.0
-    step_x = 26.5
-    base_y = 122.0
+    if mode == "light":
+        c = {
+            "eyebrow": "#181715",
+            "subtitle": "#475569",
+            "caption": "#64748B",
+            "axis": "#475569",
+            "line": "#CBD5E1",
+            "line_op": "0.85",
+            "dust": "#94A3B8",
+            "idle": "#CBD5E1",
+            "low": "#94A3B8",
+            "med": "#9D7B88",
+            "high": "#B08968",
+            "peak": "#8C6239",
+            "glow": "#C7A680",
+            "legend": "#475569",
+        }
+    else:
+        c = {
+            "eyebrow": "#F3E5CE",
+            "subtitle": "#CBD5E1",
+            "caption": "#64748B",
+            "axis": "#64748B",
+            "line": "#64748B",
+            "line_op": "0.35",
+            "dust": "#CBD5E1",
+            "idle": "#30363D",
+            "low": "#7C859D",
+            "med": "#C7A6B0",
+            "high": "#E2C2A8",
+            "peak": "#F5DFB0",
+            "glow": "#F5DFB0",
+            "legend": "#94A3B8",
+        }
 
-    dots = []
-    wave_points: list[tuple[float, float]] = []
-    for w_idx, week in enumerate(weeks):
-        wx = origin_x + w_idx * step_x
-        wave_y = base_y + math.sin(w_idx * 0.42) * 18.0
-        wave_points.append((wx, wave_y))
-        for d_idx, day in enumerate(week[:7]):
-            cnt = int(day["count"])
-            dy = 56 + d_idx * 20 + math.sin(w_idx * 0.42) * 8.0
-            if cnt == 0:
-                col = t["dot_idle"]
-                rad = 2.6
-                op = 0.55
-            elif cnt <= 2:
-                col = t["dot_low"]
-                rad = 4.2
-                op = 0.78
-            elif cnt <= 5:
-                col = t["dot_mid"]
-                rad = 5.4
-                op = 0.88
-            elif cnt <= 8:
-                col = t["dot_high"]
-                rad = 6.5
-                op = 0.95
-            else:
-                col = t["dot_peak"]
-                rad = 7.6
-                op = 1.0
-            dots.append(f'<circle cx="{wx:.1f}" cy="{dy:.1f}" r="{rad}" fill="{col}" opacity="{op}"/>')
+    # Grid geometry: 36 weeks across x=74..837, 7 days across y=132..234
+    x0, x_step = 74.0, 21.8
+    y0, y_step = 132.0, 17.0
 
-    # Gentle aurora comet path weaving through the weeks
-    if not wave_points:
-        wave_points = [(80.0, 120.0), (980.0, 120.0)]
-    rel_pts = [(x - wave_points[0][0], y - wave_points[0][1]) for x, y in wave_points]
-    comet_path = f"M {rel_pts[0][0]:.1f} {rel_pts[0][1]:.1f} " + " ".join(
-        f"L {px:.1f} {py:.1f}" for px, py in rel_pts[1:]
-    )
-
-    comet = []
-    comet_cols = [t["amber"], t["coral"], t["violet"], t["teal"]]
-    for idx, col in enumerate(comet_cols):
-        r = 7.5 - idx * 1.4
-        begin = f"-{idx * 0.25:.2f}s"
-        comet.append(
-            f'<circle cx="0" cy="0" r="{r:.1f}" fill="{col}" opacity="{1.0 - idx * 0.18:.2f}">'
-            f'<animateMotion path="{comet_path}" dur="14s" begin="{begin}" repeatCount="indefinite"/>'
-            f"</circle>"
+    # Subtle deterministic background stardust (0.15-0.25 opacity)
+    dust_rng = random.Random(f"{GITHUB_USERNAME}-stardust-v1")
+    dust_svg = []
+    for _ in range(42):
+        sx = dust_rng.uniform(54, 852)
+        sy = dust_rng.uniform(118, 248)
+        sr = dust_rng.uniform(0.65, 1.15)
+        sop = dust_rng.uniform(0.15, 0.25)
+        dust_svg.append(
+            f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr:.2f}" fill="{c["dust"]}" opacity="{sop:.2f}"/>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 225" width="100%" role="img" aria-label="Watercolor Constellation Activity Stream">
+    # Top week axis labels
+    week_ticks = [(0, "W01"), (5, "W06"), (11, "W12"), (17, "W18"), (23, "W24"), (29, "W30"), (35, "W36")]
+    week_labels_svg = "".join(
+        f'<text x="{x0 + idx * x_step:.1f}" y="116" text-anchor="middle" fill="{c["axis"]}" '
+        f'font-family="{FONT_SERIF}" font-size="10">{lbl}</text>'
+        for idx, lbl in week_ticks
+    )
+
+    # Left day axis labels
+    day_ticks = [(1, "M"), (2, "·"), (3, "W"), (4, "·"), (5, "F")]
+    day_labels_svg = "".join(
+        f'<text x="52" y="{y0 + idx * y_step + 3.5:.1f}" text-anchor="middle" fill="{c["axis"]}" '
+        f'font-family="{FONT_SERIF}" font-size="10">{lbl}</text>'
+        for idx, lbl in day_ticks
+    )
+
+    # Collect active coordinates for delicate constellation lines
+    active_nodes: list[tuple[int, int, float, float, int]] = []
+    idle_dots_svg = []
+    active_nodes_svg = []
+    peak_stars_svg = []
+
+    for w_idx, week in enumerate(weeks):
+        cx = x0 + w_idx * x_step
+        for d_idx, day in enumerate(week[:7]):
+            cy = y0 + d_idx * y_step
+            cnt = int(day["count"])
+            if cnt == 0:
+                idle_dots_svg.append(
+                    f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.5" fill="{c["idle"]}"/>'
+                )
+            else:
+                active_nodes.append((w_idx, d_idx, cx, cy, cnt))
+                if cnt <= 2:
+                    active_nodes_svg.append(
+                        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.4" fill="{c["low"]}" opacity="0.88"/>'
+                    )
+                elif cnt <= 5:
+                    active_nodes_svg.append(
+                        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.2" fill="{c["med"]}" opacity="0.92"/>'
+                    )
+                elif cnt <= 8:
+                    active_nodes_svg.append(
+                        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.9" fill="{c["high"]}" opacity="0.96"/>'
+                    )
+                else:
+                    peak_stars_svg.append(spark_star(cx, cy, 6.2, c["peak"], 0.98))
+
+    # Connect nearby active nodes into subtle constellations (max 2 links per node)
+    constellation_lines = []
+    seen_edges: set[tuple[int, int]] = set()
+    for i, (wi, di, xi, yi, _ci) in enumerate(active_nodes):
+        neighbors = []
+        for j, (wj, dj, xj, yj, _cj) in enumerate(active_nodes):
+            if i == j:
+                continue
+            dw = abs(wi - wj)
+            dd = abs(di - dj)
+            if dw <= 2 and dd <= 2 and (dw + dd) > 0:
+                dist2 = (xi - xj) ** 2 + (yi - yj) ** 2
+                neighbors.append((dist2, j, xj, yj))
+        neighbors.sort(key=lambda item: item[0])
+        for _d2, j, xj, yj in neighbors[:2]:
+            edge = (min(i, j), max(i, j))
+            if edge not in seen_edges:
+                seen_edges.add(edge)
+                constellation_lines.append(
+                    f'<line x1="{xi:.1f}" y1="{yi:.1f}" x2="{xj:.1f}" y2="{yj:.1f}" '
+                    f'stroke="{c["line"]}" stroke-opacity="{c["line_op"]}" stroke-width="0.8"/>'
+                )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="100%" fill="none" role="img" aria-label="Constellation Stream — {total_contribs} Activity Sparks Across 36 Weeks">
   <defs>
-    <radialGradient id="cWash_{mode}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t['wash_coral']}" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="{t['wash_coral']}" stop-opacity="0"/>
-    </radialGradient>
+    <filter id="starGlow_{mode}" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <ellipse cx="550" cy="118" rx="480" ry="88" fill="url(#cWash_{mode})"/>
-  <text x="80" y="28" fill="{t['muted']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" letter-spacing="0.8">
-    CONSTELLATION STREAM  ·  {total_contribs} ACTIVITY SPARKS ACROSS 36 WEEKS
-  </text>
+  <!-- Header block -->
+  <text x="48" y="42" fill="{c['eyebrow']}" font-family="{FONT_SERIF}" font-size="18" letter-spacing="1.5">CONSTELLATION STREAM ✦</text>
+  <text x="48" y="68" fill="{c['subtitle']}" font-family="{FONT_SERIF}" font-style="italic" font-size="15">{total_contribs} Activity Sparks Across 36 Weeks</text>
+  <text x="48" y="90" fill="{c['caption']}" font-family="{FONT_SERIF}" font-style="italic" font-size="12">A chronicle of code, ideas, and creative rhythm</text>
 
-  <g>{''.join(dots)}</g>
-  <g transform="translate({wave_points[0][0]:.1f}, {wave_points[0][1]:.1f})">
-    {''.join(comet)}
-  </g>
+  <!-- Axes & subtle stardust -->
+  <g>{''.join(dust_svg)}</g>
+  <g>{week_labels_svg}</g>
+  <g>{day_labels_svg}</g>
 
-  <text x="80" y="212" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12" font-style="italic">
-    quiet nights
-  </text>
-  <circle cx="164" cy="208" r="3" fill="{t['dot_idle']}"/>
-  <circle cx="180" cy="208" r="4" fill="{t['dot_low']}"/>
-  <circle cx="198" cy="208" r="5" fill="{t['dot_mid']}"/>
-  <circle cx="218" cy="208" r="6" fill="{t['dot_high']}"/>
-  <circle cx="240" cy="208" r="7" fill="{t['dot_peak']}"/>
-  <text x="256" y="212" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12" font-style="italic">
-    full build flow
-  </text>
+  <!-- Constellation grid & connecting hairlines -->
+  <g>{''.join(idle_dots_svg)}</g>
+  <g>{''.join(constellation_lines)}</g>
+  <g>{''.join(active_nodes_svg)}</g>
+  <g filter="url(#starGlow_{mode})">{''.join(peak_stars_svg)}</g>
+
+  <!-- Footer legend -->
+  <text x="48" y="278" fill="{c['legend']}" font-family="{FONT_SERIF}" font-style="italic" font-size="12">quiet nights</text>
+  <circle cx="128" cy="274" r="1.5" fill="{c['idle']}"/>
+  <circle cx="144" cy="274" r="2.4" fill="{c['low']}"/>
+  <circle cx="162" cy="274" r="3.2" fill="{c['med']}"/>
+  <circle cx="182" cy="274" r="3.9" fill="{c['high']}"/>
+  <g filter="url(#starGlow_{mode})">{spark_star(204, 274, 5.8, c['peak'], 0.98)}</g>
+  <text x="220" y="278" fill="{c['legend']}" font-family="{FONT_SERIF}" font-style="italic" font-size="12">full build flow</text>
+
+  <text x="48" y="300" fill="{c['caption']}" font-family="{FONT_SERIF}" font-style="italic" font-size="11">✦ {total_contribs} sparks recorded · {total_votes} quest votes · {ideas_count} wall ideas</text>
 </svg>
 """
 
@@ -711,10 +788,11 @@ def main() -> None:
     telemetry = fetch_github_telemetry()
 
     for mode in ("light", "dark"):
+        suffix = "-light" if mode == "light" else ""
         files = {
             f"hero-{mode}.svg": render_hero(state, mode),
             f"pulse-{mode}.svg": render_fluid_pulse(telemetry, state, mode),
-            f"stream-{mode}.svg": render_constellation_stream(telemetry, mode),
+            f"constellation{suffix}.svg": render_constellation(telemetry, state, mode),
         }
         for filename, content in files.items():
             (ASSETS_DIR / filename).write_text(content, encoding="utf-8")
