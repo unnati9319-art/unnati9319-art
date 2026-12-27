@@ -778,8 +778,13 @@ def render_constellation(telemetry: dict[str, Any], state: dict[str, Any], mode:
 def main() -> None:
     """Generate all light + dark box-free SVG artworks into `assets/`."""
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove generated SVGs before re-emitting, preserving custom standalone headers
-    protected = {"header.svg", "header-light.svg"}
+    # Remove generated SVGs before re-emitting, preserving custom standalone SVGs
+    protected = {
+        "header.svg",
+        "header-light.svg",
+        "featured-sayable.svg",
+        "featured-sayable-light.svg",
+    }
     for old_svg in ASSETS_DIR.glob("*.svg"):
         if old_svg.name not in protected:
             old_svg.unlink()

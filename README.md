@@ -55,11 +55,25 @@
 
 <br/>
 
-## *Things I've Brought to Life*
+<div align="center">
+  <a href="https://unnati9319-art.github.io/SpeakCoach/" title="Open Sayable Live App">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-sayable.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/featured-sayable-light.svg" />
+      <img src="./assets/featured-sayable-light.svg" alt="Featured Work: Sayable (SpeakCoach) — Speak naturally, with a coach who truly listens." width="100%" />
+    </picture>
+  </a>
 
-> **🎙️ Sayable *(SpeakCoach)*** — *AI Speaking Coach with Real Delivery Telemetry*  
-> Practicing spoken English alone feels awkward, and vague AI scores feel untrustworthy. I built a full-stack coach pairing verbatim Gemini transcription with deterministic Web Audio WPM, filler-word rate, and 0.6s/1.5s silence counters—plus Supabase Google OAuth.  
-> [**Play Live ↗**](https://unnati9319-art.github.io/SpeakCoach/) &nbsp;·&nbsp; [Source Code](https://github.com/unnati9319-art/SpeakCoach)
+  <p>
+    <a href="https://unnati9319-art.github.io/SpeakCoach/"><strong>Play Live ↗</strong></a> &nbsp;·&nbsp;
+    <a href="https://github.com/unnati9319-art/SpeakCoach"><strong>Source Code ↗</strong></a> &nbsp;·&nbsp;
+    <a href="https://github.com/unnati9319-art/SpeakCoach#readme"><strong>See How It Works ↗</strong></a>
+  </p>
+</div>
+
+<br/>
+
+### *More Things I've Brought to Life*
 
 <br/>
 
