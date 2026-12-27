@@ -3,160 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unnati's Vibe-Code Arcade | Play Ideas, Build Daily Tools</title>
+  <title>Unnati Jangid — Fluid Idea Studio &amp; Playground</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <!-- Ambient blurred watercolor washes (zero hard shapes or boxes) -->
+  <div class="aurora-wash" aria-hidden="true"></div>
 
   <header class="topbar">
-    <div class="brand">
-      <span class="dot red"></span>
-      <span class="dot gold"></span>
-      <span class="dot cyan"></span>
-      <span class="brand-tag">PLAYER_01 // UNNATI.ARCADE</span>
-    </div>
-    <nav class="top-actions">
-      <button id="sfxToggle" class="pill-btn" type="button" aria-pressed="true">🔊 SFX: ON</button>
-      <a class="pill-link" href="https://github.com/unnati9319-art" target="_blank" rel="noreferrer">GitHub Profile</a>
-      <a class="pill-link" href="https://www.linkedin.com/in/unnati-jangid-22a708413" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a class="pill-link accent" href="mailto:unnati28.nita@gmail.com">Say Hi</a>
+    <a class="brand" href="https://github.com/unnati9319-art" target="_blank" rel="noreferrer">
+      <span class="brand-dot"></span>
+      <span>unnati<em class="serif-accent">.studio</em></span>
+    </a>
+    <nav class="top-nav">
+      <button id="themeToggle" class="text-btn" type="button">☾ Dark</button>
+      <button id="sfxToggle" class="text-btn" type="button" aria-pressed="true">♪ Sound On</button>
+      <a class="text-link" href="https://github.com/unnati9319-art" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="text-link" href="https://www.linkedin.com/in/unnati-jangid-22a708413" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a class="text-link highlight" href="mailto:unnati28.nita@gmail.com">Say Hi</a>
     </nav>
   </header>
 
-  <main class="container">
-    <section class="hero-card">
-      <div class="hero-left">
-        <div class="eyebrow">✦ CREATIVE VISIONARY × VIBE-CODER × NIT AGARTALA</div>
-        <h1>Welcome to Unnati&apos;s <span class="neon-text">Idea Arcade</span></h1>
-        <p class="lead">
-          I love playing with wild ideas and vibe-coding practical, joyful tools that real people can use in their everyday lives.
-          Catch sparks in the mini-game, spin the Idea Machine, or launch my live shipped builds below!
-        </p>
-        <div class="live-metrics" id="liveMetrics">
-          <div class="metric-chip"><span class="m-label">SPARKS</span><strong id="metricSparks">7</strong></div>
-          <div class="metric-chip"><span class="m-label">QUEST VOTES</span><strong id="metricVotes">18</strong></div>
-          <div class="metric-chip"><span class="m-label">IDEAS ON WALL</span><strong id="metricIdeas">2</strong></div>
-          <div class="metric-chip"><span class="m-label">HIGH SCORE</span><strong id="metricHighScore">0</strong></div>
-        </div>
+  <main class="flow-container">
+    <!-- Open Fluid Hero -->
+    <section class="hero-flow">
+      <p class="kicker">✦ Creative Visionary &nbsp;·&nbsp; Vibe-Coder &nbsp;·&nbsp; NIT Agartala &apos;28</p>
+      <h1>Hi, I&apos;m <em class="gradient-italic">Unnati</em> — let&apos;s play with ideas.</h1>
+      <p class="lead">
+        I love taking small everyday annoyances and vibe-coding warm, genuinely useful tools people can play with and rely on in daily life.
+      </p>
+
+      <div class="metrics-ribbon">
+        <div class="metric-item"><strong id="metricSparks">7</strong><span>sparks</span></div>
+        <div class="metric-item"><strong id="metricVotes">18</strong><span>quest votes</span></div>
+        <div class="metric-item"><strong id="metricIdeas">2</strong><span>wall ideas</span></div>
+        <div class="metric-item"><strong id="metricHighScore">0</strong><span>best run</span></div>
       </div>
-      <div class="hero-right">
-        <div class="lens-box">
-          <div class="lens-header">SELECT PLAYER LENS</div>
-          <div class="lens-tabs" role="tablist">
-            <button class="lens-tab active" data-lens="vibe" type="button">Vibe-Coder</button>
-            <button class="lens-tab" data-lens="product" type="button">Product 0→1</button>
-            <button class="lens-tab" data-lens="data" type="button">Data Detective</button>
-            <button class="lens-tab" data-lens="voice" type="button">Storyteller</button>
-          </div>
-          <p class="lens-body" id="lensBody">
-            Give me an annoying everyday friction, a coffee, and a browser tab—I&apos;ll prototype something playable before sunset using React, Web Audio, Three.js, and AI.
-          </p>
+
+      <div class="lens-flow">
+        <div class="lens-tabs" role="tablist">
+          <button class="lens-tab active" data-lens="vibe" type="button">Vibe-Coder</button>
+          <button class="lens-tab" data-lens="product" type="button">Product 0→1</button>
+          <button class="lens-tab" data-lens="data" type="button">Data Detective</button>
+          <button class="lens-tab" data-lens="voice" type="button">Storyteller</button>
         </div>
+        <p class="lens-body" id="lensBody">
+          Give me an annoying everyday friction, a fresh cup of tea, and a browser tab—I&apos;ll prototype something playable before sunset using React, Web Audio, Three.js, and AI.
+        </p>
       </div>
     </section>
 
-    <section class="grid-two">
-      <!-- Playable Mini-Game -->
-      <article class="panel game-panel">
-        <div class="panel-head">
+    <div class="soft-divider" aria-hidden="true"></div>
+
+    <!-- Open Two-Stream Interactive Playground (no card boxes!) -->
+    <section class="two-streams">
+      <!-- Stream 1: Spark Catcher -->
+      <div class="stream-col">
+        <div class="stream-head">
           <div>
-            <span class="tag cyan">MINI-GAME // 30s SPRINT</span>
-            <h2>Spark Catcher</h2>
+            <span class="stream-eyebrow">30-SECOND MINI-GAME</span>
+            <h2><em class="serif-accent">Spark</em> Catcher</h2>
           </div>
-          <div class="scoreboard">
-            <span>SCORE: <strong id="gameScore">0</strong></span>
-            <span>TIME: <strong id="gameTime">30s</strong></span>
+          <div class="stream-score">
+            <span>Score <strong id="gameScore">0</strong></span>
+            <span>Time <strong id="gameTime">30s</strong></span>
           </div>
         </div>
 
-        <div class="canvas-wrap">
-          <canvas id="arcadeCanvas" width="520" height="310" aria-label="Spark Catcher Mini-Game"></canvas>
+        <div class="canvas-stage">
+          <canvas id="arcadeCanvas" width="520" height="300" aria-label="Spark Catcher Canvas"></canvas>
           <div id="gameOverlay" class="game-overlay">
-            <p class="overlay-title">CATCH IDEAS · DODGE BUGS</p>
-            <p class="overlay-sub">Use <strong>← →</strong> keys, <strong>A / D</strong>, or mouse/touch drag</p>
-            <button id="startGameBtn" class="cta-btn" type="button">▶ INSERT COIN / START</button>
+            <p class="overlay-title">Catch floating ideas &amp; dodge bugs</p>
+            <p class="overlay-sub">Move with ← →, A / D, or slide with mouse/touch</p>
+            <button id="startGameBtn" class="flow-cta" type="button">▶ Play 30s Sprint</button>
           </div>
         </div>
 
-        <div class="touch-controls">
-          <button id="moveLeftBtn" class="touch-btn" type="button" aria-label="Move Left">◀ LEFT</button>
-          <span class="hint">💡 +10 &nbsp;·&nbsp; ⚡ +25 &nbsp;·&nbsp; 👾 -15</span>
-          <button id="moveRightBtn" class="touch-btn" type="button" aria-label="Move Right">RIGHT ▶</button>
+        <div class="canvas-controls">
+          <button id="moveLeftBtn" class="text-btn" type="button">← Left</button>
+          <span class="hint">✦ +10 spark &nbsp;·&nbsp; ⚡ +25 burst &nbsp;·&nbsp; × -15 bug</span>
+          <button id="moveRightBtn" class="text-btn" type="button">Right →</button>
         </div>
-      </article>
+      </div>
 
-      <!-- Interactive Idea Machine -->
-      <article class="panel machine-panel">
-        <div class="panel-head">
+      <!-- Stream 2: Everyday Idea Machine -->
+      <div class="stream-col">
+        <div class="stream-head">
           <div>
-            <span class="tag gold">IDEA LAB // RANDOMIZER</span>
-            <h2>Everyday Idea Machine</h2>
+            <span class="stream-eyebrow">IDEA RANDOMIZER</span>
+            <h2>Everyday <em class="serif-accent">Idea Machine</em></h2>
           </div>
-          <button id="spinMachineBtn" class="cta-btn gold-btn" type="button">🎲 SPIN REELS</button>
+          <button id="spinMachineBtn" class="flow-cta warm" type="button">✦ Remix Idea</button>
         </div>
 
-        <div class="reels">
-          <div class="reel">
-            <span class="reel-label">EVERYDAY FRICTION</span>
-            <div class="reel-value" id="reelFriction">47 chaotic browser tabs open at 2 AM</div>
+        <div class="slot-lines">
+          <div class="slot-row">
+            <span class="slot-key">Everyday friction</span>
+            <div class="slot-val" id="reelFriction">47 chaotic browser tabs open at 2 AM</div>
           </div>
-          <div class="reel">
-            <span class="reel-label">VIBE SUPERPOWER</span>
-            <div class="reel-value" id="reelPower">1-click AI voice &amp; focus sorter</div>
+          <div class="slot-row">
+            <span class="slot-key">Playful superpower</span>
+            <div class="slot-val" id="reelPower">1-click AI voice &amp; focus sorter</div>
           </div>
-          <div class="reel">
-            <span class="reel-label">SHIPPED FORMAT</span>
-            <div class="reel-value" id="reelFormat">Playable 60-second web micro-tool</div>
+          <div class="slot-row">
+            <span class="slot-key">Shipped form</span>
+            <div class="slot-val" id="reelFormat">Playable 60-second browser tool</div>
           </div>
         </div>
 
-        <div class="pitch-preview">
-          <label for="customIdeaInput" class="reel-label">GENERATED PITCH (EDIT OR WRITE YOUR OWN!)</label>
-          <input id="customIdeaInput" type="text" maxlength="110" value="Auto-sort 47 open browser tabs into 3 focus quests using a 60s voice note" />
-          <div class="pitch-actions">
-            <a id="pitchGithubLink" class="cta-btn magenta-btn" target="_blank" rel="noreferrer" href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=idea-spark.yml">
-              💡 PITCH TO GITHUB WALL
+        <div class="pitch-stream">
+          <label for="customIdeaInput" class="slot-key">Your pitch (edit freely or write your own)</label>
+          <input id="customIdeaInput" class="line-input" type="text" maxlength="110" value="Auto-sort 47 open browser tabs into 3 focus quests using a 60s voice note" />
+          <div class="pitch-links">
+            <a id="pitchGithubLink" class="flow-cta rose" target="_blank" rel="noreferrer" href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=idea-spark.yml">
+              Pitch to GitHub Wall ↗
             </a>
-            <a class="ghost-btn" target="_blank" rel="noreferrer" href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&title=%E2%9A%A1+Spark+from+a+Visitor!&labels=spark-wave">
-              ⚡ DROP A SPARK
+            <a class="text-link" target="_blank" rel="noreferrer" href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&title=%E2%9A%A1+Spark+from+a+Visitor!&labels=spark-wave">
+              Send a Spark ✦
             </a>
           </div>
         </div>
 
-        <div class="wall-mini">
-          <div class="reel-label">LATEST FROM LIVE GITHUB WALL</div>
+        <div class="wall-stream">
+          <span class="slot-key">Recent on Live Idea Wall</span>
           <ul id="ideaWallList" class="wall-list"></ul>
         </div>
-      </article>
+      </div>
     </section>
 
-    <!-- Interactive Arcade Cabinets (Real Builds) -->
-    <section class="panel cabinets-panel">
-      <div class="panel-head wrap-head">
+    <div class="soft-divider" aria-hidden="true"></div>
+
+    <!-- Box-Free Editorial Project Index -->
+    <section class="builds-flow">
+      <div class="stream-head wrap-head">
         <div>
-          <span class="tag violet">SHIPPED CARTRIDGES // REAL PROJECTS</span>
-          <h2>Play &amp; Inspect My Builds</h2>
+          <span class="stream-eyebrow">REAL SHIPPED TOOLS</span>
+          <h2>Things I&apos;ve <em class="serif-accent">Brought to Life</em></h2>
         </div>
         <div class="filter-row">
           <button class="filter-btn active" data-filter="all" type="button">All (6)</button>
-          <button class="filter-btn" data-filter="live" type="button">Live Demos</button>
+          <button class="filter-btn" data-filter="live" type="button">Live Apps</button>
           <button class="filter-btn" data-filter="product" type="button">Product &amp; Hardware</button>
           <button class="filter-btn" data-filter="data" type="button">Data &amp; AI</button>
         </div>
       </div>
 
-      <div class="cabinet-grid" id="cabinetGrid"></div>
+      <div class="builds-list" id="cabinetGrid"></div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>Built with creative chaos &amp; zero frameworks by <strong>Unnati Jangid</strong></span>
+    <span>Crafted with playful energy by <strong>Unnati Jangid</strong></span>
     <span>·</span>
-    <a href="https://github.com/unnati9319-art/unnati9319-art" target="_blank" rel="noreferrer">View Profile Source</a>
+    <a href="https://github.com/unnati9319-art/unnati9319-art" target="_blank" rel="noreferrer">View Profile Source ↗</a>
   </footer>
 
   <script src="./app.js"></script>

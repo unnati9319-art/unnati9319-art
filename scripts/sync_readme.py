@@ -19,7 +19,7 @@ STATS_END = "<!-- END_ARCADE_STATS -->"
 
 
 def clean_md_cell(text: str, max_len: int = 120) -> str:
-    """Ensure table cells cannot break Markdown layout or inject markup."""
+    """Ensure dynamic lines cannot break Markdown layout or inject markup."""
     cleaned = re.sub(r"[\r\n\t]+", " ", str(text))
     cleaned = re.sub(r"[<>|`*_~\\\[\]]", "", cleaned)
     cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
@@ -39,36 +39,33 @@ def replace_block(content: str, start_marker: str, end_marker: str, body: str) -
 
 
 def build_idea_wall_markdown(state: dict[str, Any]) -> str:
-    """Build the Markdown table for the Live Idea Wall."""
+    """Build a flowing, box-free list for the Live Idea Wall."""
     ideas = list(state.get("ideas", []))[:8]
-    rows = [
-        "| Tag | Everyday Idea / Problem | Suggested By | Date |",
-        "| :--- | :--- | :--- | :---: |",
-    ]
+    lines: list[str] = []
     for item in ideas:
         tag = clean_md_cell(item.get("tag", "IDEA"), 18) or "IDEA"
         idea = clean_md_cell(item.get("idea", ""), 120)
         author = clean_md_cell(item.get("author", "guest"), 28)
         date = clean_md_cell(item.get("date", ""), 16)
         if idea:
-            rows.append(f"| `{tag}` | {idea} | `@{author}` | {date} |")
-    if len(rows) == 2:
-        rows.append("| `OPEN` | Be the first visitor to pitch a daily-life build idea! | `you` | today |")
-    return "\n".join(rows)
+            lines.append(f"- ✦ **`{tag}`** — {idea}  \n  *pitched by `@{author}` · {date}*")
+    if not lines:
+        lines.append("- ✦ **`OPEN`** — Be the first visitor to pitch a daily-life build idea!")
+    return "\n\n".join(lines)
 
 
 def build_stats_line(state: dict[str, Any]) -> str:
-    """Build the compact status line below the interactive arcade deck."""
+    """Build the subtle open typographic counter line."""
     sparks = int(state.get("sparks", 7))
     last_by = clean_md_cell(state.get("last_spark_by", "unnati9319-art"), 28)
     total_votes = sum(int(v.get("count", 0)) for v in state.get("votes", {}).values())
     ideas_count = len(state.get("ideas", []))
     return (
         f"<sub>"
-        f"⚡ <strong>{sparks}</strong> Sparks (latest from <code>@{last_by}</code>) · "
-        f"💡 <strong>{ideas_count}</strong> Ideas on the Wall · "
-        f"🗳️ <strong>{total_votes}</strong> Co-op Quest Votes · "
-        f"<em>Click any card above to trigger a live GitHub Action!</em>"
+        f"✦ <strong>{sparks}</strong> sparks (latest from <code>@{last_by}</code>) · "
+        f"<strong>{ideas_count}</strong> wall ideas · "
+        f"<strong>{total_votes}</strong> quest votes · "
+        f"<em>click any trigger above to run a live GitHub Action</em>"
         f"</sub>"
     )
 

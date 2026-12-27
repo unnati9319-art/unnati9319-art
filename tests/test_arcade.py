@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated verification tests for the Arcade GitHub Profile."""
+"""Automated verification tests for the box-free Watercolor GitHub Profile."""
 
 from __future__ import annotations
 
@@ -18,20 +18,22 @@ import handle_arcade_issue as handler  # noqa: E402
 import sync_readme as syncer  # noqa: E402
 
 
-class ArcadeProfileTests(unittest.TestCase):
-    def test_all_svgs_valid_xml_and_safe(self) -> None:
+class WatercolorProfileTests(unittest.TestCase):
+    def test_all_svgs_valid_xml_and_box_free(self) -> None:
         svgs = list((ROOT / "assets").glob("*.svg"))
-        self.assertGreaterEqual(len(svgs), 12)
+        self.assertGreaterEqual(len(svgs), 24)
         for svg in svgs:
             content = svg.read_text(encoding="utf-8")
             self.assertNotIn("<script", content.lower(), f"Unsafe script tag in {svg.name}")
+            self.assertNotIn("<rect", content.lower(), f"Box rect found in {svg.name}")
             root = ET.fromstring(content)
             self.assertTrue(root.tag.endswith("svg"), f"Invalid root tag in {svg.name}")
 
-    def test_readme_local_assets_exist(self) -> None:
+    def test_readme_box_free_and_assets_exist(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        refs = re.findall(r'src="(\./assets/[^"]+)"', readme)
-        self.assertGreaterEqual(len(refs), 10)
+        self.assertNotIn("<table", readme.lower(), "Boxed HTML table should not appear in README")
+        refs = re.findall(r'(?:src|srcset)="(\./assets/[^"]+)"', readme)
+        self.assertGreaterEqual(len(refs), 20)
         for ref in refs:
             target = (ROOT / ref.lstrip("./")).resolve()
             self.assertTrue(target.exists(), f"Missing referenced SVG: {ref}")
@@ -42,7 +44,7 @@ class ArcadeProfileTests(unittest.TestCase):
         updated, reply = handler.process_issue_event(
             state,
             title="⚡ Spark from a Visitor!",
-            body="### Optional quick hello (shows on the spark log)\n\nLove the 3D builds!",
+            body="### Optional quick hello (shows on the spark log)\n\nLove the watercolor aesthetic!",
             author="creative-dev_99",
             labels=["spark-wave"],
             today_iso="2026-12-27",
@@ -90,9 +92,10 @@ class ArcadeProfileTests(unittest.TestCase):
         self.assertNotIn("https://", newest["idea"])
         self.assertIn("Laundry timer", newest["idea"])
 
-    def test_sync_readme_preserves_markers(self) -> None:
+    def test_sync_readme_box_free_stream(self) -> None:
         base = json.loads((ROOT / "data" / "arcade_state.json").read_text(encoding="utf-8"))
         md = syncer.build_idea_wall_markdown(base)
+        self.assertNotIn("| :--- |", md)
         self.assertIn("Sayable", md)
         self.assertIn("Flushit", md)
 
