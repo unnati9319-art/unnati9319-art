@@ -1,0 +1,74 @@
+name: Interactive Arcade Wall
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: arcade-state-update
+  cancel-in-progress: false
+
+jobs:
+  handle_interaction:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'spark-wave') ||
+      contains(github.event.issue.labels.*.name, 'idea-spark') ||
+      contains(github.event.issue.labels.*.name, 'build-vote') ||
+      startsWith(github.event.issue.title, '⚡') ||
+      startsWith(github.event.issue.title, '💡') ||
+      startsWith(github.event.issue.title, '🗳️')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Process arcade interaction & regenerate SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+          REPLY_PATH: ${{ runner.temp }}/reply.txt
+        run: python3 scripts/handle_arcade_issue.py
+
+      - name: Commit updated state, SVGs & README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/arcade_state.json assets/*.svg README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "arcade: update live wall from issue #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Reply and close ticket cleanly
+        uses: actions/github-script@v7
+        env:
+          REPLY_PATH: ${{ runner.temp }}/reply.txt
+        with:
+          script: |
+            const fs = require('fs');
+            const reply = fs.readFileSync(process.env.REPLY_PATH, 'utf8');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: reply,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+            });

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 84" width="248" role="img" aria-label="DROP A SPARK">
+  <defs>
+    <linearGradient id="btnBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#311128"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="260" height="80" rx="14" fill="url(#btnBg)" stroke="#FF4D8D" stroke-width="2"/>
+  <rect x="6" y="6" width="252" height="72" rx="11" fill="none" stroke="#FF4D8D" stroke-opacity="0.25" stroke-width="1"/>
+
+  <rect x="14" y="16" width="50" height="50" rx="12" fill="#0F172A" stroke="#FF4D8D" stroke-opacity="0.7" stroke-width="1.3"/>
+  <g transform="translate(26, 26) scale(1.22)"><polygon points="10,1 3,13 9,13 7,22 17,9 11,9" fill="#FF4D8D"/></g>
+
+  <rect x="74" y="13" width="76" height="16" rx="5" fill="#FF4D8D" fill-opacity="0.16" stroke="#FF4D8D" stroke-opacity="0.55" stroke-width="0.9"/>
+  <text x="112" y="24" text-anchor="middle" fill="#FF4D8D" font-family="'JetBrains Mono', 'Fira Code', 'Liberation Mono', Consolas, monospace" font-size="8.8" font-weight="800">7 SPARKS</text>
+
+  <text x="74" y="48" fill="#FFFFFF" font-family="'Space Grotesk', 'Inter', 'Segoe UI', 'Noto Sans', Arial, sans-serif" font-size="14.5" font-weight="800">DROP A SPARK</text>
+  <text x="74" y="66" fill="#CBD5E1" font-family="'Space Grotesk', 'Inter', 'Segoe UI', 'Noto Sans', Arial, sans-serif" font-size="11.2" font-weight="500">Say hi! (7 sparks sent)</text>
+</svg>

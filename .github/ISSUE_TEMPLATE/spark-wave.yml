@@ -1,0 +1,17 @@
+name: "⚡ Send a Spark / High-Five"
+description: "Send a creative spark to Unnati's live arcade counter (auto-updates via GitHub Actions)!"
+title: "⚡ Spark from a Visitor!"
+labels: ["spark-wave"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Drop a Spark!
+        Just hit **Create** below! A GitHub Action will automatically bump Unnati's live **Spark Counter**, show your username as the latest spark sender, and close this issue cleanly.
+  - type: input
+    id: note
+    attributes:
+      label: "Optional quick hello (shows on the spark log)"
+      placeholder: "Love the energy! Keep building cool stuff!"
+    validations:
+      required: false

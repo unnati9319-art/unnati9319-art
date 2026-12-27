@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 46" width="212" role="img" aria-label="Vote 60s Brain-Dump">
+  <rect x="1.5" y="1.5" width="245" height="43" rx="11" fill="#0B1120" stroke="#FF4D8D" stroke-width="1.8"/>
+  <rect x="9" y="9" width="44" height="28" rx="7" fill="#FF4D8D" fill-opacity="0.18" stroke="#FF4D8D" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="31" y="27" text-anchor="middle" fill="#FF4D8D" font-family="'JetBrains Mono', 'Fira Code', 'Liberation Mono', Consolas, monospace" font-size="12" font-weight="800">+1</text>
+  <text x="64" y="27" fill="#F8FAFC" font-family="'Space Grotesk', 'Inter', 'Segoe UI', 'Noto Sans', Arial, sans-serif" font-size="12.5" font-weight="700">02. 60s Brain-Dump</text>
+</svg>

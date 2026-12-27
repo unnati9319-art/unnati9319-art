@@ -1,0 +1,30 @@
+name: "💡 Pitch an Everyday Idea"
+description: "Drop an everyday annoyance or micro-product idea onto Unnati's live Vibe-Code Idea Wall!"
+title: "💡 Idea: "
+labels: ["idea-spark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Welcome to the Vibe-Code Idea Lab!
+        Drop a tiny everyday frustration or wild micro-tool idea — a GitHub Action will automatically add it to **Unnati's Live Idea Wall** on her profile and close this ticket!
+  - type: input
+    id: idea_text
+    attributes:
+      label: "What everyday problem or vibe-code idea should exist?"
+      description: "Keep it crisp (max 110 characters works best on the arcade wall!)"
+      placeholder: "e.g., A browser button that turns messy lecture PDFs into 3-min quiz games"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Vibe Category"
+      options:
+        - "DAILY-LIFE"
+        - "AI-TOOL"
+        - "DATA-MAGIC"
+        - "WILD-IDEA"
+      default: 0
+    validations:
+      required: true

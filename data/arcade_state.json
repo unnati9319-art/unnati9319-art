@@ -1,0 +1,51 @@
+{
+  "sparks": 7,
+  "last_spark_by": "unnati9319-art",
+  "mood": "Wild ideas -> everyday tools",
+  "currently_exploring": [
+    "Web Audio + Voice UX",
+    "3D Interactive Stories",
+    "0->1 Micro-Products",
+    "SQL & Margin Audits"
+  ],
+  "votes": {
+    "tab-chaos-tamer": {
+      "label": "Tab Chaos Tamer",
+      "tagline": "Auto-groups 40+ tabs into focus quests",
+      "count": 4,
+      "color": "#00F5D4"
+    },
+    "voice-to-plan": {
+      "label": "60s Brain-Dump -> Plan",
+      "tagline": "Ramble 60s, get a crisp day checklist",
+      "count": 6,
+      "color": "#FF4D8D"
+    },
+    "hostel-fridge-chef": {
+      "label": "Leftover Remix Chef",
+      "tagline": "3 fridge items -> 10-min dorm recipe",
+      "count": 3,
+      "color": "#FFB703"
+    },
+    "focus-boss-battle": {
+      "label": "Pomodoro Boss Battle",
+      "tagline": "Study sprints as retro boss fights",
+      "count": 5,
+      "color": "#9B5DE5"
+    }
+  },
+  "ideas": [
+    {
+      "author": "unnati9319-art",
+      "idea": "Sayable (Shipped!) — Talk freely for 60s and get deterministic WPM, filler & pause telemetry",
+      "tag": "SHIPPED",
+      "date": "2026-12-27"
+    },
+    {
+      "author": "unnati9319-art",
+      "idea": "Flushit — External smart clamp that cuts commercial urinal water waste by 56-71% without breaking walls",
+      "tag": "PROTOTYPE",
+      "date": "2026-12-15"
+    }
+  ]
+}

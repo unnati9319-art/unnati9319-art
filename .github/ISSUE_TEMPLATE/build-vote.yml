@@ -1,0 +1,21 @@
+name: "🗳️ Vote on Next Vibe-Build"
+description: "Cast your vote for which everyday micro-tool Unnati should vibe-code next!"
+title: "🗳️ Vote: "
+labels: ["build-vote"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Pick Unnati's Next Vibe-Code Quest!
+        Choose one of the 4 quests below (or just click **Create** if pre-filled from the profile) and GitHub Actions will update the live progress bars on her profile!
+  - type: dropdown
+    id: choice
+    attributes:
+      label: "Which everyday tool should ship next?"
+      options:
+        - "tab-chaos-tamer"
+        - "voice-to-plan"
+        - "hostel-fridge-chef"
+        - "focus-boss-battle"
+    validations:
+      required: true
