@@ -741,36 +741,10 @@ def main() -> None:
 
     state = load_arcade_state()
     telemetry = fetch_github_telemetry()
-    sparks = int(state.get("sparks", 7))
 
     for mode in ("light", "dark"):
-        suffix = "-light" if mode == "light" else ""
         files = {
             f"hero-{mode}.svg": render_hero(state, mode),
-            f"btn-playground{suffix}.svg": render_monochrome_link(
-                "01",
-                "Play Playground",
-                "Interactive mini-game & Idea Lab",
-                mode,
-            ),
-            f"btn-idea{suffix}.svg": render_monochrome_link(
-                "02",
-                "Pitch an Idea",
-                "Add to my Live Idea Wall",
-                mode,
-            ),
-            f"btn-sayable{suffix}.svg": render_monochrome_link(
-                "03",
-                "Try Sayable",
-                "My live AI speaking coach",
-                mode,
-            ),
-            f"btn-spark{suffix}.svg": render_monochrome_link(
-                "04",
-                "Send a Spark",
-                f"Say hello ({sparks} sparks sent)",
-                mode,
-            ),
             f"pulse-{mode}.svg": render_fluid_pulse(telemetry, state, mode),
             f"quest-{mode}.svg": render_fluid_quest_board(state, mode),
             f"stream-{mode}.svg": render_constellation_stream(telemetry, mode),

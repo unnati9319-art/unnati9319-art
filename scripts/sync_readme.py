@@ -65,7 +65,7 @@ def build_stats_line(state: dict[str, Any]) -> str:
         f"✦ <strong>{sparks}</strong> sparks (latest from <code>@{last_by}</code>) · "
         f"<strong>{ideas_count}</strong> wall ideas · "
         f"<strong>{total_votes}</strong> quest votes · "
-        f"<em>click any trigger above to run a live GitHub Action</em>"
+        f'<a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&amp;labels=spark-wave&amp;title=%E2%9A%A1+Spark+from+a+Visitor!">Send a spark ↗</a>'
         f"</sub>"
     )
 

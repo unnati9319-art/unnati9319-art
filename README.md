@@ -8,17 +8,8 @@
 
   <br/>
 
-  <!-- Borderless monochrome 2x2 editorial link grid -->
-  <a href="https://unnati9319-art.github.io/unnati9319-art/" title="Play Spark Catcher &amp; spin the Everyday Idea Machine"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-playground.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-playground-light.svg" /><img src="./assets/btn-playground-light.svg" alt="01 · Play Playground — Interactive mini-game &amp; Idea Lab" width="410" /></picture></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=idea-spark.yml&labels=idea-spark&title=%F0%9F%92%A1+Idea%3A+" title="Drop an everyday problem onto my Live Idea Wall"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-idea.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-idea-light.svg" /><img src="./assets/btn-idea-light.svg" alt="02 · Pitch an Idea — Add to my Live Idea Wall" width="410" /></picture></a>
-  <br/>
-  <a href="https://unnati9319-art.github.io/SpeakCoach/" title="Test Sayable — my live AI speaking coach"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-sayable.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-sayable-light.svg" /><img src="./assets/btn-sayable-light.svg" alt="03 · Try Sayable — My live AI speaking coach" width="410" /></picture></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&labels=spark-wave&title=%E2%9A%A1+Spark+from+a+Visitor!" title="Send a live spark &amp; say hello"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-spark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-spark-light.svg" /><img src="./assets/btn-spark-light.svg" alt="04 · Send a Spark — Say hello" width="410" /></picture></a>
-
-  <br/><br/>
-
   <!-- START_ARCADE_STATS -->
-<sub>✦ <strong>7</strong> sparks (latest from <code>@unnati9319-art</code>) · <strong>2</strong> wall ideas · <strong>18</strong> quest votes · <em>click any trigger above to run a live GitHub Action</em></sub>
+<sub>✦ <strong>7</strong> sparks (latest from <code>@unnati9319-art</code>) · <strong>2</strong> wall ideas · <strong>18</strong> quest votes · <a href="https://github.com/unnati9319-art/unnati9319-art/issues/new?template=spark-wave.yml&amp;labels=spark-wave&amp;title=%E2%9A%A1+Spark+from+a+Visitor!">Send a spark ↗</a></sub>
 <!-- END_ARCADE_STATS -->
 
 </div>
