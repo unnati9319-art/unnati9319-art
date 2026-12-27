@@ -107,25 +107,6 @@ Have an everyday annoyance that deserves a tiny playful tool? [**Pitch an idea i
 
 <br/>
 
-## *Mini Riddle Break*
-
-<details>
-  <summary><em>Which build saves 56–71% commercial washroom water without breaking a single tile?</em></summary>
-  <blockquote><strong><a href="https://github.com/unnati9319-art/flushit">Flushit</a></strong> — External ESP32 clamp + offline BLE walk-by sync + CameraX calibration &amp; acoustic leak ML.</blockquote>
-</details>
-
-<details>
-  <summary><em>Which live app measures exact "um / uh" fillers and 0.6s pauses right in your browser?</em></summary>
-  <blockquote><strong><a href="https://unnati9319-art.github.io/SpeakCoach/">Sayable (SpeakCoach)</a></strong> — Built with React 18, Web Audio <code>AnalyserNode</code>, Gemini AI, and Supabase OAuth.</blockquote>
-</details>
-
-<details>
-  <summary><em>What happened when Northstar Goods pushed 26%+ flash discounts on Electronics?</em></summary>
-  <blockquote><strong><a href="https://github.com/unnati9319-art/ecommerce-retention-margin-audit">Margin crashed to 11.4%</a></strong> — Sales rose +39%, yet gross profit dropped $9.8K and Instagram buyers repeated at just 11.1%.</blockquote>
-</details>
-
-<br/>
-
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stream-dark.svg" />
